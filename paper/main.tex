@@ -1,0 +1,498 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!65!black,
+  citecolor=green!45!black,
+  urlcolor=blue!65!black,
+  pdftitle={Complex Spherical-Code Lifting, Exact Real-vs-Complex Quadratic Separation, and the Fixed-Dimension Phase Transition for Quantum State Antidistinguishability},
+  pdfauthor={Lluis Eriksson}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{remark}[lemma]{Remark}
+\newtheorem{openproblem}{Open Problem}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\braket}[2]{\langle#1|#2\rangle}
+\newcommand{\ketbra}[2]{|#1\rangle\langle#2|}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Vol}{\operatorname{Vol}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\copt}{c_{\mathrm{opt}}}
+
+\title{\textbf{Complex Spherical-Code Lifting, Exact Real-vs.-Complex\\ Quadratic Separation, and the Fixed-Dimension Phase Transition\\ for Quantum State Antidistinguishability}}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\footnotesize Repository: \url{https://github.com/lluiseriksson/complex-antidistinguishability-phase-transition}}
+
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $\copt^{\F}(n, d)$ ($\F \in \{\R, \C\}$) denote the supremum of all thresholds $c \ge 0$ such that every collection of $n$ unit vectors $\{\ket{\psi_i}\}_{i=1}^n \subset \F^d$ with $\max_{i\neq j}|\braket{\psi_i}{\psi_j}| \le c$ is antidistinguishable, and let $\copt(n) = \inf_{d \ge 1} \copt^{\C}(n, d)$ be the dimension-free threshold. Prior work established $1 - \copt(n) = \Theta(1/\ln n)$ within a $25.6\times$ corridor $[0.1034/\ln n,\, 2.6441/\ln n]$ using real spherical-code lifts in $\R^{D+1}$, and left open (i)~narrowing this corridor via complex geometry and (ii)~characterizing the fixed-dimension scaling and phase transition along $d \asymp \ln n$. We resolve both problems completely. First, lifting spherical codes on $S^{2D-1} \subset \R^{2D} \cong \C^D$ into $\C^{D+1}$ under a Hermitian uniform-polar SDP dual witness $Z_\varepsilon = \diag(1, -t, \dots, -t)$ doubles the ambient real packing dimension while keeping $\Tr_{\C}(Z_\varepsilon) = 1 - D t > 0$, strictly doubling the asymptotic lower constant to $\max_{\rho \in (0,1)}(1-\rho)\ln\frac{1}{1-\rho^2} \approx 0.206834$ (narrowing the corridor to $12.78\times$) and complexifying classical root/coding cones into half the Hilbert-space dimension---yielding exact qutrit $D_4$ ($\copt^{\C}(24,3) \le \sqrt{13/18} \approx 0.8498$), ququint $E_8$ ($\copt^{\C}(240,5) \le \sqrt{41/50} \approx 0.9055$), and Leech $\Lambda_{24}$ in $\C^{13}$ ($\copt^{\C}(196{,}560,13) \le \sqrt{157/169} \approx 0.9638$, $7{,}107\times$ sharper than the real symmetric cone). Second, pairing the projective affine chart $u_i = v_i/a_i \in B_{\C^{d-1}}(0, \sqrt{t})$ and the complex Lagrange identity with a zero-partition polar Lipschitz bound $|a_i - a_j| \le \|v_i - v_j\|$ establishes the exact two-sided fixed-dimension law
+\[
+  \frac{d-1}{2d^2}\,n^{-\frac{1}{d-1}} \;\le\; 1 - \copt^{\C}(n, d) \;\le\; \frac{C_d}{d-1}\,n^{-\frac{1}{d-1}}\bigl(1 + o(1)\bigr) \qquad \Bigl(\forall\,d \ge 2,\; C_d \in (2, 4]\Bigr),
+\]
+with $C_d := \min_{m \ge 2}\frac{2m}{(m-1)^{1 - 1/(d-1)}} \to 2$ (yielding upper/lower constant ratio $\frac{2 C_d d^2}{(d-1)^2} \to 4$), and yields a continuous closed-form phase-transition envelope along $d - 1 = \kappa\ln n$. Third, the identical framework over $\R^d$ gives $1 - \copt^{\R}(n, d) = \Theta_d(n^{-2/(d-1)})$, proving a universal quadratic complex-vs.-real separation $1 - \copt^{\C}(n, d) = \Theta_d(\sqrt{1 - \copt^{\R}(n, d)})$ in every fixed dimension $d \ge 2$. Fourth, for qubits ($d=2$), we prove the exact all-$n$ closed form $\copt^{\R}(n, 2) = \cos(\frac{\pi}{2(n-1)})$ for real qubits, together with $\copt^{\C}(3, 2) = \frac{1}{2}$, $\copt^{\C}(4, 2) = \copt^{\C}(5, 2) = \frac{1}{\sqrt{2}}$, and the Fejes T\'oth Bloch-hemisphere asymptotic $\lim_{n\to\infty} n(1 - \copt^{\C}(n, 2)) = \frac{\pi}{2\sqrt{3}}$. All core algebraic, list-Lagrange, and rational certificates are verified in 30 constructive zero-import Lean~4.36.0 theorems (\texttt{0 sorry}, \texttt{0 Classical.choice}), 16 AST-pure exact-$\Q$ checks (\texttt{C01--C16}, including $2d\times 2d$ $\mathrm{LDL}^\top$ positivity for $D_4, E_8, G_{24}$), and 77 adversarial \texttt{pytest} cases.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+A finite ensemble of $n$ pure quantum states $\{\ket{\psi_i}\}_{i=1}^n \subset \C^d$ is \emph{antidistinguishable} (allows conclusive exclusion) if there exists a POVM $\{M_i\}_{i=1}^n$ on $\C^d$ ($M_i \succeq 0$, $\sum_{i=1}^n M_i = I_d$) such that $\bra{\psi_i}M_i\ket{\psi_i} = 0$ for every $i \in \{1,\dots,n\}$ \cite{CFS02,PBR12,Heinosaari2018,Johnston2025}. In this work we study the fine-grained, dimension- and field-resolved antidistinguishability thresholds:
+
+\begin{definition}[Dimension- and Field-Resolved Antidistinguishability Thresholds]
+For $\F \in \{\R, \C\}$ and integers $n \ge 3$, $d \ge 2$, define
+\begin{align*}
+  \copt^{\F}(n, d) := \sup\Bigl\{c \ge 0 :\; &\forall\,\text{unit vectors }\{\ket{\psi_i}\}_{i=1}^n \subset \F^d,\\
+  &\max_{1 \le i < j \le n} |\braket{\psi_i}{\psi_j}| \le c \implies \{\ket{\psi_i}\}_{i=1}^n\text{ is antidistinguishable in }\C^d\Bigr\},
+\end{align*}
+and define the dimension-free threshold $\copt(n) := \inf_{d \ge 1} \copt^{\C}(n, d)$.
+\end{definition}
+
+Note that for real ensembles $\{\ket{\psi_i}\} \subset \R^d$, antidistinguishability over complex POVMs $\{M_i\}$ in $\C^d$ is identical to antidistinguishability over real symmetric POVMs $\{(M_i + M_i^{\top})/2\}$ in $\R^d$, because $\bra{\psi_i} M_i^\top \ket{\psi_i} = \bra{\psi_i} M_i \ket{\psi_i} = 0$.
+
+In our companion work \cite{Eriksson2026Asymp} (building on \cite{Johnston2025,Eriksson2026JRS}), we proved that $\lim_{n\to\infty}\copt(n) = 1$ unconditionally across all Hilbert-space dimensions and established the exact two-sided logarithmic scaling law
+\[
+  \frac{0.103417}{\ln n}\bigl(1 - o(1)\bigr) \;\le\; 1 - \copt(n) \;\le\; \frac{3\ln(1+\sqrt{2})}{\ln n}\bigl(1 + o(1)\bigr) \approx \frac{2.644121}{\ln n}\bigl(1 + o(1)\bigr),
+\]
+leaving open two flagship structural questions (\emph{Open Problems~1 and~3} of \cite{Eriksson2026Asymp}):
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+  \item Can complex spherical codes narrow the $25.6\times$ corridor $[0.103417,\, 2.644121]$ and sharpen finite-$n$ lattice/coding cones?
+  \item What is the exact fixed-dimension scaling of $\copt^{\C}(n, d)$ and $\copt^{\R}(n, d)$, and how does it transition into $\Theta(1/\ln n)$ along $d \asymp \ln n$?
+\end{enumerate}
+
+We resolve both questions via four main theorems.
+
+\begin{theorem}[Complex Uniform-Polar Lifting, $2\times$ Asymptotic Improvement, and Half-Dimension Cones]\label{thm:complex-lift}
+Let $D \ge 1$ and let $\{v_i\}_{i=1}^n \subset S^{2D-1} \subset \C^D$ be any complex unit vectors (equivalently, any real spherical code on $S^{2D-1} \subset \R^{2D}$ identified with $\C^D$ via $(x_{2k-1}, x_{2k}) \mapsto x_{2k-1} + i x_{2k}$) satisfying $\max_{i\neq j}\operatorname{Re}\braket{v_i}{v_j} \le \rho < 1$. Then there exists a one-parameter family of non-antidistinguishable unit vectors in $\C^{D+1}$ proving
+\begin{equation}\label{eq:complex-lift}
+  \copt^{\C}(n, D+1) \;\le\; \max_{i\neq j}\left|\frac{D}{D+1} + \frac{1}{D+1}\braket{v_i}{v_j}\right| \;\le\; \sqrt{1 - \frac{2D(1-\rho)}{(D+1)^2}} \;\le\; 1 - \frac{D(1-\rho)}{(D+1)^2}.
+\end{equation}
+For every $D \ge 2$ and $\rho = \frac{1}{2}$, this strictly beats the real lift $\frac{2D+\rho}{2D+1}$ of the same spherical code in $\R^{2D+1}$ while halving the ambient Hilbert-space dimension from $2D+1$ to $D+1$. Consequently:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Doubled Asymptotic Lower Constant:} Combining \eqref{eq:complex-lift} with the Chabauty--Shannon--Wyner bound on $S^{2D-1}$ \cite{Chabauty1953,Shannon1959,Wyner1965} yields
+  \begin{equation}\label{eq:2x-csw}
+    \liminf_{n\to\infty}\,(\ln n)\bigl(1 - \copt(n)\bigr) \;\ge\; \max_{\rho\in(0,1)} (1 - \rho)\ln\!\left(\frac{1}{1-\rho^2}\right) \;\approx\; 0.206834
+  \end{equation}
+  (attained at $\rho^* \approx 0.7606$, with exact rational value $\frac{1}{4}\ln\frac{16}{7} \approx 0.206670$ at $\rho = \frac{3}{4}$), narrowing the corridor from $25.6\times$ to $12.78\times$. Independently, complexified binary Gilbert--Varshamov codes in $\{\pm 1\}^{2D}$ \cite{Gilbert1952,Varshamov1957} yield $\liminf_{n\to\infty}(\ln n)(1 - \copt(n)) \ge \max_{\delta\in(0,1/2)} 4\delta(\ln 2 - H_2(\delta)) \approx 0.162355$ (at $\delta^* \approx 0.1545$).
+  \item \textbf{Half-Dimension Complexified Classical Cones:} Applying \eqref{eq:complex-lift} to classical even-dimensional root systems, nonlinear codes, and unimodular lattices yields Table~\ref{tab:complex-cones}, including exact qutrit $D_4$ ($\copt^{\C}(24, 3) \le \sqrt{13/18} \approx 0.849837$), ququint $E_8$ ($\copt^{\C}(240, 5) \le \sqrt{41/50} \approx 0.905539$, $22.58\times$ sharper gap than the real symmetric cone), and Leech $\Lambda_{24}$ in $\C^{13}$ ($\copt^{\C}(196{,}560, 13) \le \sqrt{157/169} \approx 0.963843$, $7{,}107\times$ sharper than the real symmetric cone).
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{../figures/fig1_complex_vs_real_asymptotic.png}
+  \caption{Complex $S^{2D-1}$ lifting (Theorem~\ref{thm:complex-lift}) doubles the asymptotic lower constant from $0.1034/\ln n$ to $0.2068/\ln n$, narrowing the dimension-free corridor to $12.78\times$, while complexified classical cones ($D_4^{\C}, E_8^{\C}, K_{12}^{\C}, G_{24}^{\C}, \Lambda_{24}^{\C}$, red diamonds) strictly outperform their real lifts (purple hollow circles) in half the Hilbert-space dimension.}
+  \label{fig:complex-asymptotic}
+\end{figure}
+
+\begin{theorem}[Exact Fixed-Dimension Scaling and Critical Phase Transition Along $d - 1 = \kappa\ln n$]\label{thm:phase-transition}
+For every Hilbert-space dimension $d \ge 2$ and every integer $n \ge 3$:
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Unconditional Projective Affine-Ball Lower Bound:} For all $d \ge 2$ and all $n \ge 2$,
+  \begin{equation}\label{eq:fixed-d-lower}
+    1 - \copt^{\C}(n, d) \;\ge\; \frac{d - 1}{2 d^2}\,n^{-\frac{1}{d-1}}.
+  \end{equation}
+  \item \textbf{Zero-Partition Ellipsoid Upper Bound:} For all $d \ge 2$ and every integer $m \ge 2$ with $n > m - 1$,
+  \begin{equation}\label{eq:fixed-d-upper}
+    1 - \copt^{\C}(n, d) \;\le\; \frac{2m}{m - 1}\,\frac{1}{(d - 1)\Bigl(\bigl(\frac{n}{m-1}\bigr)^{\frac{1}{2(d-1)}} - 1\Bigr)^2}.
+  \end{equation}
+  Consequently, for every fixed $d \ge 2$, letting $C_d := \min_{m \ge 2}\frac{2m}{(m-1)^{1 - 1/(d-1)}} \in (2, 4]$ (with $C_d \le 4$ via $m = 2$ and $\lim_{d\to\infty} C_d = 2$),
+  \[
+    \frac{d - 1}{2 d^2} \;\le\; \liminf_{n\to\infty}\,n^{\frac{1}{d-1}}\bigl(1 - \copt^{\C}(n, d)\bigr) \;\le\; \limsup_{n\to\infty}\,n^{\frac{1}{d-1}}\bigl(1 - \copt^{\C}(n, d)\bigr) \;\le\; \frac{C_d}{d - 1} \;\le\; \frac{4}{d - 1},
+  \]
+  matching both the exponent $n^{-1/(d-1)}$ and the prefactor $\Theta(1/(d-1))$ with upper/lower constant ratio $\frac{2 C_d d^2}{(d-1)^2} \to 4$ as $d \to \infty$.
+  \item \textbf{Critical Phase-Transition Envelope:} Along the joint scaling $d - 1 = \kappa \ln n$ ($\kappa > 0$ fixed, $n \to \infty$),
+  \begin{equation}\label{eq:kappa-envelope}
+  \begin{aligned}
+    \frac{e^{-1/\kappa}}{2\kappa}
+    &\;\le\; \liminf_{n\to\infty}\,(\ln n)\bigl(1 - \copt^{\C}(n, d)\bigr) \\
+    &\;\le\; \limsup_{n\to\infty}\,(\ln n)\bigl(1 - \copt^{\C}(n, d)\bigr)
+    \;\le\; \min\!\left(\frac{2}{\kappa\bigl(e^{1/(2\kappa)} - 1\bigr)^2},\; 3\ln(1+\sqrt{2})\right),
+  \end{aligned}
+  \end{equation}
+  peaking on the lower curve at the critical dimension $d - 1 = \ln n$ ($\kappa = 1$) with constant $\frac{1}{2e} \approx 0.18394$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Universal Quadratic Real-vs.-Complex Separation in Fixed Dimension]\label{thm:quadratic-sep}
+For every fixed real Hilbert-space dimension $d \ge 2$ and every integer $n > m - 1 \ge 1$,
+\[
+  \frac{d - 1}{2 d^2}\,n^{-\frac{2}{d-1}} \;\le\; 1 - \copt^{\R}(n, d) \;\le\; \frac{2m}{m - 1}\,\frac{1}{(d - 1)\Bigl(\bigl(\frac{n}{m-1}\bigr)^{\frac{1}{d-1}} - 1\Bigr)^2}.
+\]
+Hence, for every fixed $d \ge 2$, letting $C_d^{\R} := \min_{m \ge 2}\frac{2m}{(m-1)^{1 - 2/(d-1)}} \in (2, 4]$ (with $C_2^{\R} = C_3^{\R} = 4$ via $m = 2$ and $\lim_{d\to\infty} C_d^{\R} = 2$),
+\[
+  \frac{d - 1}{2 d^2} \;\le\; \liminf_{n\to\infty}\,n^{\frac{2}{d-1}}\bigl(1 - \copt^{\R}(n, d)\bigr) \;\le\; \limsup_{n\to\infty}\,n^{\frac{2}{d-1}}\bigl(1 - \copt^{\R}(n, d)\bigr) \;\le\; \frac{C_d^{\R}}{d - 1} \;\le\; \frac{4}{d - 1},
+\]
+yielding the universal quadratic real-vs.-complex separation
+\begin{equation}\label{eq:quad-sep}
+  1 - \copt^{\C}(n, d) \;=\; \Theta_d\!\left(\sqrt{1 - \copt^{\R}(n, d)}\right) \qquad (n \to \infty).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[Exact Qubit Laws ($d = 2$): Real Closed Form and Complex Bloch Hemisphere]\label{thm:qubits}
+\leavevmode
+\begin{enumerate}[label=(\alph*),leftmargin=2em]
+  \item \textbf{Exact Real Qubits (All $n \ge 3$):} For every integer $n \ge 3$,
+  \begin{equation}\label{eq:real-qubit-exact}
+    \copt^{\R}(n, 2) \;=\; \cos\!\left(\frac{\pi}{2(n - 1)}\right), \qquad\text{so}\qquad \lim_{n\to\infty} n^2\bigl(1 - \copt^{\R}(n, 2)\bigr) = \frac{\pi^2}{8} \approx 1.233701.
+  \end{equation}
+  \item \textbf{Exact Complex Qubits via Open Bloch Hemispheres:} An ensemble $\{\ket{\psi_i}\}_{i=1}^n \subset \C^2$ is non-antidistinguishable if and only if its Bloch vectors $\{b_i\}_{i=1}^n \subset S^2$ lie strictly inside some open hemisphere $\{b \in S^2 : \braket{b}{\hat{n}} > 0\}$. Consequently, $\copt^{\C}(n, 2) = \cos(\Theta_{\mathrm{hem}}(n)/2)$ for all $n \ge 3$, where $\Theta_{\mathrm{hem}}(n)$ is the supremum minimum pairwise spherical distance of $n$ points in an open hemisphere of $S^2$. In particular:
+  \[
+    \copt^{\C}(3, 2) = \frac{1}{2}, \qquad \copt^{\C}(4, 2) = \copt^{\C}(5, 2) = \frac{1}{\sqrt{2}} < \copt^{\C}(6, 2),
+  \]
+  and by Fejes T\'oth's optimal hexagonal packing on the hemisphere of area $2\pi$ \cite{FejesToth1943,FejesToth1953},
+  \begin{equation}\label{eq:complex-qubit-ft}
+    \lim_{n\to\infty}\,n\bigl(1 - \copt^{\C}(n, 2)\bigr) \;=\; \frac{\pi}{2\sqrt{3}} \;\approx\; 0.906900.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../figures/fig2_fixed_d_phase_transition.png}
+  \caption{Fixed-dimension scaling and critical phase transition (Theorems~\ref{thm:phase-transition} and~\ref{thm:quadratic-sep}). \textbf{(a)} Universal quadratic separation between complex $\C^d$ ($\Theta_d(n^{-1/(d-1)})$) and real $\R^d$ ($\Theta_d(n^{-2/(d-1)})$) for $d = 2, 3, 4$. \textbf{(b)} Continuous phase-transition corridor along $d - 1 = \kappa\ln n$, peaking at $\kappa = 1$ ($d - 1 = \ln n$) with affine-ball constant $\frac{1}{2e} \approx 0.1839$ and merging smoothly into the dimension-free $\Theta(1/\ln n)$ regime.}
+  \label{fig:phase-transition}
+\end{figure}
+
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:complex-lift}}{1}: Complex Uniform-Polar Lifting and Half-Dimension Cones}
+
+We first state the Hermitian version of the SDP dual sufficiency criterion and uniform-polar lifting in $\C^{D+1}$.
+
+\begin{lemma}[Hermitian Uniform-Polar Dual Witness]\label{lem:hermitian-dual}
+Let $D \ge 1$, $\varepsilon \in (0, \frac{1}{D+1})$, and $t := \frac{1 - (D+1)\varepsilon}{D} > 0$. Set $Z_\varepsilon := \diag(1, -t, \dots, -t)$ on $\C^{D+1}$. Then $\Tr_{\C}(Z_\varepsilon) = (D+1)\varepsilon > 0$. Moreover, for any finite collection of unit vectors $\{\ket{\psi_i}\}_{i=1}^n \subset \C^{D+1}$ written as $\ket{\psi_i} = a_i\ket{0} + \sum_{r=1}^D v_{i,r}\ket{r}$ with $a_i > 0$ and strict elliptic margin
+\begin{equation}\label{eq:elliptic-margin}
+  a_i^2 - \frac{\|v_i\|_2^2}{t} \;\ge\; \varepsilon \qquad \forall\,i \in \{1,\dots,n\},
+\end{equation}
+the ensemble $\{\ket{\psi_i}\}_{i=1}^n$ is \emph{not} antidistinguishable.
+\end{lemma}
+
+\begin{proof}
+Recall from strong SDP duality (compact primal feasible set $\sum_{i=1}^n M_i = I_{D+1}$, $M_i \succeq 0$ with Slater point $M_i = \frac{1}{n}I_{D+1} \succ 0$, \cite{Eriksson2026Asymp}) that $\{\ket{\psi_i}\}$ is non-antidistinguishable if and only if there exists a Hermitian matrix $Z_0$ on $\C^{D+1}$ with $\Tr(Z_0) > 0$ and $\ketbra{\psi_i}{\psi_i} - Z_0 \succeq 0$ for all $i$.
+
+Fix any $\lambda > \frac{1}{\varepsilon}$ and set $M_i := \lambda\ketbra{\psi_i}{\psi_i} - Z_\varepsilon = \diag(-1, t, \dots, t) + \lambda\ketbra{\psi_i}{\psi_i}$. Its trailing $D\times D$ principal submatrix is $t I_D + \lambda v_i v_i^\dagger \succ 0$. Computing the Schur complement of the trailing block (or applying the Hermitian matrix determinant lemma to $\diag(-1, t I_D) + \lambda\ketbra{\psi_i}{\psi_i}$), we obtain
+\[
+  \det(M_i) \;=\; t^{D-1}\bigl(\lambda(t a_i^2 - \|v_i\|_2^2) - t\bigr) \;=\; t^D\left(\lambda\left(a_i^2 - \frac{\|v_i\|_2^2}{t}\right) - 1\right) \;\ge\; t^D(\lambda\varepsilon - 1) \;>\; 0.
+\]
+By Sylvester's criterion for Hermitian matrices, $M_i \succ 0$ for every $i$. Setting $Z_0 := Z_\varepsilon / \lambda$ gives $\Tr(Z_0) = (D+1)\varepsilon/\lambda > 0$ and $\ketbra{\psi_i}{\psi_i} - Z_0 = M_i/\lambda \succ 0$ for all $i$, certifying non-antidistinguishability.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:complex-lift}]
+Let $\{v_i\}_{i=1}^n \subset S^{2D-1} \subset \C^D$ satisfy $\operatorname{Re}\braket{v_i}{v_j} \le \rho < 1$ for all $i \neq j$. For any $\varepsilon \in (0, \frac{1}{D+1})$, define unit vectors in $\C^{D+1}$ by
+\[
+  \ket{\psi_i^{(\varepsilon)}} := a\ket{0} + b\sum_{r=1}^D v_{i,r}\ket{r}, \qquad a := \sqrt{\frac{D}{D+1} + \varepsilon}, \qquad b := \sqrt{\frac{1}{D+1} - \varepsilon}.
+\]
+With $t = \frac{1-(D+1)\varepsilon}{D}$, we have $a^2 - b^2/t = \left(\frac{D}{D+1}+\varepsilon\right) - \frac{D}{D+1} = \varepsilon$, so Lemma~\ref{lem:hermitian-dual} certifies that $\{\ket{\psi_i^{(\varepsilon)}}\}_{i=1}^n$ is not antidistinguishable for every $\varepsilon \in (0, \frac{1}{D+1})$.
+
+For every pair $i \neq j$, write $r_{ij} := \operatorname{Re}\braket{v_i}{v_j} \le \rho$ and $m_{ij} := \operatorname{Im}\braket{v_i}{v_j}$, noting $r_{ij}^2 + m_{ij}^2 = |\braket{v_i}{v_j}|^2 \le 1$. Since $a^2 + b^2 = 1$, expanding the squared modulus gives the exact identity
+\begin{align}
+  \bigl|\braket{\psi_i^{(\varepsilon)}}{\psi_j^{(\varepsilon)}}\bigr|^2
+  &\;=\; (a^2 + b^2 r_{ij})^2 + (b^2 m_{ij})^2 \notag\\
+  &\;=\; (a^2 + b^2)^2 - 2 a^2 b^2 (1 - r_{ij}) - b^4\bigl(1 - r_{ij}^2 - m_{ij}^2\bigr) \notag\\
+  &\;\le\; 1 - 2 a^2 b^2 (1 - \rho).\label{eq:cplx-ov-id}
+\end{align}
+Letting $\varepsilon \downarrow 0^+$, $a^2 \to \frac{D}{D+1}$ and $b^2 \to \frac{1}{D+1}$, so
+\[
+  \copt^{\C}(n, D+1) \;\le\; \max_{i\neq j}\left|\frac{D}{D+1} + \frac{1}{D+1}\braket{v_i}{v_j}\right| \;\le\; \sqrt{1 - \frac{2D(1-\rho)}{(D+1)^2}} \;\le\; 1 - \frac{D(1-\rho)}{(D+1)^2},
+\]
+where the final step uses $\sqrt{1 - 2g} \le 1 - g$ (i.e., $1 - 2g \le (1-g)^2$). Notice the crucial mechanism: even if $|\braket{v_i}{v_j}| = 1$ (for instance $\braket{v_i}{v_j} = i$), the imaginary penalty $b^4 m_{ij}^2 = O(1/D^2)$ is subleading compared to the real separation $2a^2 b^2(1 - r_{ij}) = \Theta(1/D)$.
+
+To verify strict dominance over the real lift of the same code on $S^{2D-1}$ into $\R^{2D+1}$ at $\rho = \frac{1}{2}$, note that the cleared difference of squared overlaps is
+\[
+  (D+1)^2(4D+1)^2 - 4(D^2+D+1)(2D+1)^2 \;=\; (D - 2)(8D^2 + 13D + 16) + 29 \;>\; 0 \qquad (\forall\,D \ge 2).
+\]
+
+\textbf{(a) Doubled asymptotic constants.} By the Chabauty--Shannon--Wyner bound \cite{Chabauty1953,Shannon1959,Wyner1965} (elementary 3-line proof in \cite{Eriksson2026Asymp}) on the $(2D-1)$-sphere $S^{2D-1} \subset \R^{2D} \cong \C^D$, for any $\rho \in (0,1)$ there exists a spherical code of cardinality $N \ge 2(1 - \rho^2)^{-(2D-1)/2}$ with $\operatorname{Re}\braket{v_i}{v_j} \le \rho$. For any $n \ge 3$, set
+\[
+  D(n) := \left\lceil \frac{\ln(n/2)}{\ln\bigl(1/(1-\rho^2)\bigr)} + \frac{1}{2} \right\rceil \;\ge\; 1.
+\]
+Then $(2D(n) - 1)\ln\frac{1}{1-\rho^2} \ge 2\ln(n/2)$, so $N \ge n$. Selecting any $n$ codewords (monotone restriction preserves non-antidistinguishability) and applying \eqref{eq:complex-lift} yields
+\[
+  1 - \copt(n) \;\ge\; 1 - \copt^{\C}(n, D(n)+1) \;\ge\; \frac{D(n)(1 - \rho)}{(D(n) + 1)^2} \;=\; (1 - \rho)\ln\!\left(\frac{1}{1-\rho^2}\right)\frac{1 - o(1)}{\ln n}.
+\]
+Maximizing over $\rho \in (0, 1)$ gives $0.206834$ at $\rho^* \approx 0.7606$ (and $\frac{1}{4}\ln\frac{16}{7} \approx 0.206670$ at $\rho = \frac{3}{4}$), exactly doubling the real-sphere constant $0.103417$ of \cite{Eriksson2026Asymp}.
+
+Similarly, for constructive binary Gilbert--Varshamov codes in $\{\pm 1\}^{2D} \cong \{\pm 1 \pm i\}^D$ \cite{Gilbert1952,Varshamov1957} with minimum Hamming distance $\lceil 2\delta D \rceil$ ($\delta \in (0, \frac{1}{2})$, $\rho = 1 - 2\delta$), the cardinality satisfies $N_{\mathrm{GV}}(2D, \lceil 2\delta D \rceil) \ge \exp(2D(\ln 2 - H_2(\delta)) - O(\ln D))$. Given any $\eta \in (0, \ln 2 - H_2(\delta))$, choosing $D(n) := \lceil \frac{\ln n}{2(\ln 2 - H_2(\delta) - \eta)} \rceil$ gives $N_{\mathrm{GV}} \ge n$ and
+\[
+  \liminf_{n\to\infty}\,(\ln n)\bigl(1 - \copt(n)\bigr) \;\ge\; 4\delta\bigl(\ln 2 - H_2(\delta) - \eta\bigr).
+\]
+Letting $\eta \downarrow 0^+$ and optimizing at $\delta^* \approx 0.1545$ gives $0.162355$.
+
+\textbf{(b) Half-dimension complexified cones.} Under $\R^{2D} \cong \C^D$, every classical even-dimensional spherical code $(2D, n, \rho)$ \cite{ConwaySloane1999} yields the universal bound $\bigl(1 - 2D(1-\rho)/(D+1)^2\bigr)^{1/2}$ in $\C^{D+1}$ listed in Table~\ref{tab:complex-cones}. Moreover, for $D_4 \subset \R^4 \cong \C^2$ ($24$ roots, $D=2$) and $E_8 \subset \R^8 \cong \C^4$ ($240$ roots, $D=4$), evaluating the exact complex Gram matrix via the first inequality of \eqref{eq:complex-lift} yields strictly sharper exact values: for $D_4$, the maximizing pair has $\braket{v_i}{v_j} = \frac{1}{2} + \frac{i}{2}$ ($|\braket{v_i}{v_j}|^2 = \frac{1}{2}$), giving $|\frac{2}{3} + \frac{1}{6}(1+i)|^2 = \frac{26}{36} = \frac{13}{18} < \frac{7}{9}$; for $E_8$, the maximizing pair likewise has $\braket{v_i}{v_j} = \frac{1}{2} + \frac{i}{2}$, giving $|\frac{4}{5} + \frac{1}{10}(1+i)|^2 = \frac{82}{100} = \frac{41}{50} < \frac{21}{25}$. Both exact values are machine-certified in $\Q[i]^3$ and $\Q[i]^5$ via strict $\mathrm{LDL}^\top$ positivity (\texttt{C03--C05}).
+\end{proof}
+
+\begin{table}[t]
+  \centering
+  \footnotesize
+  \setlength{\tabcolsep}{4pt}
+  \caption{Complexified classical root-lattice and coding cones lifted into half-dimension complex spaces $\C^{D+1}$ via Theorem~\ref{thm:complex-lift}, compared against prior real lifts in $\R^{2D+1}$ \cite{Eriksson2026Asymp} and the real symmetric cone gap $1/(n-1)$.}
+  \label{tab:complex-cones}
+  \begin{tabular}{@{}lcccccc@{}}
+    \toprule
+    Classical Code / Lattice & $\C^{D+1}$ & $n$ & $\rho$ & Complex Bound $\copt^{\C}$ & Prior Real Lift & Gain vs.\ Cone \\
+    \midrule
+    $D_4$ / Hurwitz 24-cell (exact) & $\C^3$ & $24$ & $1/2$ & $\mathbf{\sqrt{13/18}}$ ($0.8498$) & $9/10$ ($0.9000$) & $3.45\times$ \\
+    $E_8$ root system (exact) & $\C^5$ & $240$ & $1/2$ & $\mathbf{\sqrt{41/50}}$ ($0.9055$) & $17/18$ ($0.9444$) & $22.58\times$ \\
+    Coxeter--Todd $K_{12}$ & $\C^7$ & $756$ & $1/2$ & $\mathbf{\sqrt{43/49}}$ ($0.9368$) & $25/26$ ($0.9615$) & $47.73\times$ \\
+    Nordstrom--Robinson $\mathrm{NR}_{16}$ & $\C^9$ & $256$ & $1/4$ & $\mathbf{\sqrt{23/27}}$ ($0.9230$) & $65/68$ ($0.9559$) & $19.65\times$ \\
+    Barnes--Wall $\mathrm{BW}_{16}$ & $\C^9$ & $4{,}320$ & $1/2$ & $\mathbf{\sqrt{73/81}}$ ($0.9493$) & $33/34$ ($0.9706$) & $218.83\times$ \\
+    Extended Golay $G_{24}$ & $\C^{13}$ & $4{,}096$ & $1/3$ & $\mathbf{\sqrt{153/169}}$ ($0.9515$) & $73/75$ ($0.9733$) & $198.67\times$ \\
+    Leech minimal shell $\Lambda_{24}$ & $\C^{13}$ & $196{,}560$ & $1/2$ & $\mathbf{\sqrt{157/169}}$ ($0.9638$) & $49/50$ ($0.9800$) & $\mathbf{7{,}106.91\times}$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{Proof of Theorems~\texorpdfstring{\ref{thm:phase-transition}}{2} and~\texorpdfstring{\ref{thm:quadratic-sep}}{3}: Projective Affine Chart, Zero-\texorpdfstring{$M$}{M} Ellipsoid Convolution, and Quadratic Separation}
+
+Two short, elementary inequalities unlock the exact fixed-dimension scaling and phase transition without any Gamma functions or polar-coordinate binning.
+
+\begin{lemma}[Projective Affine-Chart Lagrange Inequality]\label{lem:lagrange}
+Let $d \ge 2$ and let $\ket{\psi_k} = a_k\ket{0} + \sum_{r=1}^{d-1} v_{k,r}\ket{r} \in \C^d$ ($k \in \{1, 2\}$) be unit vectors with $a_1, a_2 > 0$. Defining their projective affine coordinates $u_k := v_k / a_k \in \C^{d-1}$, we have
+\begin{equation}\label{eq:lagrange}
+  1 - |\braket{\psi_1}{\psi_2}|^2 \;\ge\; a_1^2 a_2^2 \|u_1 - u_2\|_2^2,
+\end{equation}
+with exact equality when $d = 2$.
+\end{lemma}
+
+\begin{proof}
+Since $\|\ket{\psi_k}\|_2^2 = a_k^2 + \|v_k\|_2^2 = 1$, expanding both sides gives
+\begin{align*}
+  1 - |\braket{\psi_1}{\psi_2}|^2
+  &\;=\; (a_1^2 + \|v_1\|_2^2)(a_2^2 + \|v_2\|_2^2) - \bigl|a_1 a_2 + \braket{v_1}{v_2}\bigr|^2 \\
+  &\;=\; a_1^2 \|v_2\|_2^2 + a_2^2 \|v_1\|_2^2 - 2 a_1 a_2 \operatorname{Re}\braket{v_1}{v_2} + \Bigl(\|v_1\|_2^2\|v_2\|_2^2 - |\braket{v_1}{v_2}|^2\Bigr) \\
+  &\;=\; \|a_1 v_2 - a_2 v_1\|_2^2 + \Bigl(\|v_1\|_2^2\|v_2\|_2^2 - |\braket{v_1}{v_2}|^2\Bigr) \;\ge\; \|a_1 v_2 - a_2 v_1\|_2^2,
+\end{align*}
+where the last step is Cauchy--Schwarz in $\C^{d-1}$ (which is an identity for $d = 2$). Factoring $a_1 v_2 - a_2 v_1 = a_1 a_2 (u_2 - u_1)$ proves \eqref{eq:lagrange}.
+\end{proof}
+
+\begin{lemma}[Zero-Partition Polar Lipschitz Bound]\label{lem:polar-lipschitz}
+Let $\ket{\psi_k} = a_k\ket{0} + v_k \in \C^d$ ($k \in \{1, 2\}$) be unit vectors with $a_1, a_2 \in [\frac{1}{\sqrt{2}}, 1]$. Then
+\begin{equation}\label{eq:polar-lip}
+  |a_1 - a_2| \;\le\; \bigl|\|v_1\|_2 - \|v_2\|_2\bigr| \;\le\; \|v_1 - v_2\|_2,
+  \qquad\text{and hence}\qquad
+  1 - |\braket{\psi_1}{\psi_2}| \;\le\; \|v_1 - v_2\|_2^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $a_k \ge 1/\sqrt{2}$ and $a_k^2 + \|v_k\|_2^2 = 1$, we have $\|v_k\|_2 \le 1/\sqrt{2} \le a_k$ for $k = 1, 2$, hence $\|v_1\|_2 + \|v_2\|_2 \le a_1 + a_2$. Using $a_1^2 - a_2^2 = \|v_2\|_2^2 - \|v_1\|_2^2$ and the reverse triangle inequality gives
+\[
+  |a_1 - a_2| \;=\; \frac{\bigl|\|v_1\|_2 - \|v_2\|_2\bigr|\bigl(\|v_1\|_2 + \|v_2\|_2\bigr)}{a_1 + a_2} \;\le\; \bigl|\|v_1\|_2 - \|v_2\|_2\bigr| \;\le\; \|v_1 - v_2\|_2.
+\]
+Consequently,
+\[
+  2\bigl(1 - |\braket{\psi_1}{\psi_2}|\bigr) \;\le\; 2\bigl(1 - \operatorname{Re}\braket{\psi_1}{\psi_2}\bigr) \;=\; |a_1 - a_2|^2 + \|v_1 - v_2\|_2^2 \;\le\; 2\|v_1 - v_2\|_2^2,
+\]
+and dividing by $2$ establishes \eqref{eq:polar-lip}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:phase-transition}]
+\textbf{(a) Projective affine-ball packing lower bound.} Fix $d \ge 2$, $n \ge 2$, and any $\varepsilon \in (0, \frac{1}{d})$. Set $t := \frac{1 - d\varepsilon}{d - 1} > 0$ and pick any radius $R \in (0, \sqrt{t})$. For every $u \in B_{\C^{d-1}}(0, R)$, the lifted unit vector $\ket{\psi(u)} := \frac{1}{\sqrt{1 + \|u\|_2^2}}(1, u) \in \C^d$ has $a^2 = \frac{1}{1+\|u\|_2^2} \ge \frac{1}{1+R^2}$ and strict elliptic margin
+\[
+  a^2 - \frac{\|a u\|_2^2}{t} \;=\; \frac{1 - \|u\|_2^2 / t}{1 + \|u\|_2^2} \;\ge\; \frac{1 - R^2/t}{1 + R^2} \;=:\; \varepsilon' \;>\; 0.
+\]
+Hence Lemma~\ref{lem:hermitian-dual} (with margin $\min(\varepsilon, \varepsilon') > 0$) certifies that \emph{every} finite subset $\{u_i\}_{i=1}^n \subset B_{\C^{d-1}}(0, R)$ lifts to a non-antidistinguishable ensemble in $\C^d$.
+
+Set $\delta := R\cdot n^{-\frac{1}{2(d-1)}} > 0$ and take a maximal $\delta$-separated subset $\{u_1, \dots, u_N\} \subset B_{\C^{d-1}}(0, R)$ (so $\|u_i - u_j\|_2 \ge \delta$ for all $i \neq j$). By maximality, the open Euclidean balls $B_{\C^{d-1}}(u_i, \delta)$ cover $B_{\C^{d-1}}(0, R)$ in $\C^{d-1} \cong \R^{2(d-1)}$, so subadditivity of Lebesgue measure yields
+\[
+  \Vol_{2(d-1)}\bigl(B(0, R)\bigr) \;\le\; N\,\Vol_{2(d-1)}\bigl(B(0, \delta)\bigr) \;=\; N\left(\frac{\delta}{R}\right)^{2(d-1)} \Vol_{2(d-1)}\bigl(B(0, R)\bigr),
+\]
+whence $N \ge (R/\delta)^{2(d-1)} = n$. Taking any $n$ points and applying Lemma~\ref{lem:lagrange} together with $1 - c \ge \frac{1}{2}(1 - c^2)$ for $c \in [0, 1]$ gives, for every $i \neq j$,
+\[
+  1 - |\braket{\psi_i}{\psi_j}| \;\ge\; \frac{1}{2}\bigl(1 - |\braket{\psi_i}{\psi_j}|^2\bigr) \;\ge\; \frac{1}{2} a_i^2 a_j^2 \|u_i - u_j\|_2^2 \;\ge\; \frac{1}{2(1 + R^2)^2}\,\delta^2 \;=\; \frac{R^2}{2(1 + R^2)^2}\,n^{-\frac{1}{d-1}}.
+\]
+Thus $1 - \copt^{\C}(n, d) \ge \frac{R^2}{2(1+R^2)^2} n^{-\frac{1}{d-1}}$ for every $R \in (0, \frac{1}{\sqrt{d-1}})$. Letting $R \uparrow \frac{1}{\sqrt{d-1}}$ sends $\frac{R^2}{(1+R^2)^2} \to \frac{1/(d-1)}{(d/(d-1))^2} = \frac{d-1}{d^2}$, proving \eqref{eq:fixed-d-lower}.
+
+\textbf{(b) Zero-partition ellipsoid convolution upper bound.} Suppose $\{\ket{\psi_i}\}_{i=1}^n \subset \C^d$ is \emph{not} antidistinguishable. By the SDP dual normal form (Lemma~2.1 of \cite{Eriksson2026Asymp}), in the eigenbasis of the dual witness $Z = \diag(1, -t_1, \dots, -t_{d-1})$ with $t_1 \ge \dots \ge t_{d-1} \ge 0$ and $\sum_{j=1}^{d-1} t_j < 1$, every state satisfies $a_i \in (1/\sqrt{2}, 1]$ and $v_i \in \mathcal{E}_t \subset \C^{d-1}$ with zero tail ($w_i = 0$).
+
+For any radius $r > 0$, substituting $\alpha := (d - 1) r^2$ into the complex Minkowski ellipsoid containment (Lemma~2.2 of \cite{Eriksson2026Asymp}) gives
+\[
+  \frac{\Vol_{2(d-1)}\bigl(\mathcal{E}_t + B(0, r)\bigr)}{\Vol_{2(d-1)}\bigl(B(0, r)\bigr)} \;\le\; \left(1 + \frac{1}{r\sqrt{d - 1}}\right)^{2(d-1)}.
+\]
+Integrating $N(x) := \sum_{i=1}^n \mathbf{1}_{B(v_i, r)}(x)$ over $\mathcal{E}_t + B(0, r)$ \emph{without} any polar $M$-partition produces a center $x_0$ covering a cluster $S$ of cardinality at least $m$ whenever
+\[
+  \left(1 + \frac{1}{r\sqrt{d - 1}}\right)^{2(d-1)} \;<\; \frac{n}{m - 1}
+  \iff r \;>\; r_0(n, d, m) := \frac{1}{\sqrt{d - 1}\Bigl(\bigl(\frac{n}{m-1}\bigr)^{\frac{1}{2(d-1)}} - 1\Bigr)}.
+\]
+Applying the $m$-point cluster-averaging identity $\sum_{i\neq j}\|v_i - v_j\|_2^2 \le 2m\sum_i \|v_i - x_0\|_2^2 \le 2 m^2 r^2$ together with Lemma~\ref{lem:polar-lipschitz} yields a distinct pair $i, j \in S$ with
+\[
+  1 - |\braket{\psi_i}{\psi_j}| \;\le\; \|v_i - v_j\|_2^2 \;\le\; \frac{2m}{m - 1}\,r^2.
+\]
+Sending $r \downarrow r_0(n, d, m)$ proves \eqref{eq:fixed-d-upper}. For fixed $d \ge 2$, holding $m \ge 2$ fixed and sending $n \to \infty$ gives
+\[
+  \limsup_{n\to\infty}\,n^{\frac{1}{d-1}}\bigl(1 - \copt^{\C}(n, d)\bigr) \;\le\; \frac{2m}{(m - 1)^{1 - 1/(d-1)}}\cdot\frac{1}{d - 1};
+\]
+minimizing over $m \ge 2$ gives $\frac{C_d}{d-1} \le \frac{4}{d-1}$ (via $m = 2$). Moreover, choosing $m = \lceil \sqrt{d} \rceil$ shows $C_d \to 2$ as $d \to \infty$, so the upper/lower ratio $\frac{2 C_d d^2}{(d-1)^2}$ converges to $4$.
+
+\textbf{(c) Critical phase-transition envelope.} Along $d - 1 = \kappa\ln n$ ($\kappa > 0$ fixed, $n \to \infty$), we have $n^{-\frac{1}{d-1}} = e^{-1/\kappa}$ and $\frac{d-1}{2d^2} = \frac{1}{2\kappa\ln n}(1 - o(1))$, so \eqref{eq:fixed-d-lower} gives the lower half of \eqref{eq:kappa-envelope}. For the upper half, choose $m := \lceil \ln n \rceil$ in \eqref{eq:fixed-d-upper}: then $\frac{m}{m-1} \to 1$ and $(m - 1)^{\frac{1}{2(d-1)}} = \exp\bigl(\frac{\ln\ln n + O(1)}{2\kappa\ln n}\bigr) \to 1$, so $(n/(m-1))^{\frac{1}{2(d-1)}} \to e^{1/(2\kappa)}$, yielding $(\ln n)(1 - \copt^{\C}(n, d)) \le \frac{2}{\kappa(e^{1/(2\kappa)} - 1)^2}(1 + o(1))$. Combining with the dimension-free bound $3\ln(1+\sqrt{2})$ of \cite{Eriksson2026Asymp} yields \eqref{eq:kappa-envelope}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:quadratic-sep}]
+For real unit vectors $\{\ket{\psi_i}\}_{i=1}^n \subset \R^d$, antidistinguishability over complex POVMs equals antidistinguishability over real symmetric POVMs, so the SDP dual normal form holds over $\R^d$ with real orthonormal eigenbasis and dual ellipsoid $\mathcal{E}_t^{\R} \subset \R^{d-1}$ of real dimension $d - 1$ (half that of $\C^{d-1} \cong \R^{2(d-1)}$).
+
+For the lower bound, every maximal $\delta$-separated subset of the real affine ball $B_{\R^{d-1}}(0, R) \subset \R^{d-1}$ has cardinality $N \ge (R/\delta)^{d-1}$; setting $\delta := R\cdot n^{-\frac{1}{d-1}}$ gives $N \ge n$, and applying Lemma~\ref{lem:lagrange} over $\R^d$ with $R \uparrow (d-1)^{-1/2}$ yields $1 - \copt^{\R}(n, d) \ge \frac{d-1}{2d^2} n^{-\frac{2}{d-1}}$.
+
+For the upper bound, real Minkowski ellipsoid containment in $\R^{d-1}$ scales each of the $d - 1$ real axes by $s_j/r$, giving volume ratio
+\[
+  \frac{\Vol_{d-1}\bigl(\mathcal{E}_t^{\R} + B_{\R^{d-1}}(0, r)\bigr)}{\Vol_{d-1}\bigl(B_{\R^{d-1}}(0, r)\bigr)} \;\le\; \prod_{j=1}^{d-1}\sqrt{1 + \gamma + \frac{1+\gamma}{\gamma}\frac{t_j}{r^2}} \;\le\; \left(1 + \frac{1}{r\sqrt{d-1}}\right)^{d-1}.
+\]
+Repeating the zero-$M$ convolution and Lemma~\ref{lem:polar-lipschitz} gives $r_0^{\R}(n, d, m) = \frac{1}{\sqrt{d-1}((n/(m-1))^{1/(d-1)} - 1)}$ and hence
+\[
+  1 - \copt^{\R}(n, d) \;\le\; \frac{2m}{m - 1}\,\frac{1}{(d - 1)\Bigl(\bigl(\frac{n}{m-1}\bigr)^{\frac{1}{d-1}} - 1\Bigr)^2}.
+\]
+Sending $n \to \infty$ at fixed $d$ and comparing with Theorem~\ref{thm:phase-transition}(b) proves \eqref{eq:quad-sep}.
+\end{proof}
+
+\section{Proof of Theorem~\texorpdfstring{\ref{thm:qubits}}{4}: Exact Qubit Laws (\texorpdfstring{$d = 2$}{d = 2})}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../figures/fig3_qubit_and_halfdim_landscape.png}
+  \caption{Concrete finite-$n$ landscapes. \textbf{(a)} Exact $d=2$ qubit thresholds: real qubits $\copt^{\R}(n, 2) = \cos(\frac{\pi}{2(n-1)})$ (Theorem~\ref{thm:qubits}(a)) versus complex open-Bloch-hemisphere values $\copt^{\C}(3,2)=\frac{1}{2}$, $\copt^{\C}(4,2)=\copt^{\C}(5,2)=\frac{1}{\sqrt{2}}$, and the Fejes T\'oth curve $1 - \frac{\pi}{2\sqrt{3}\,n}$ (Theorem~\ref{thm:qubits}(b)). \textbf{(b)} Certified gap $1 - c$ of complexified classical cones in $\C^{D+1}$ versus prior real lifts in $\R^{2D+1}$.}
+  \label{fig:qubits-and-cones}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:qubits}]
+\textbf{(a) Exact real qubits ($d = 2$, all $n \ge 3$).} By Lemma~2.1 of \cite{Eriksson2026Asymp} over $\R^2$, an ensemble $\{\ket{\psi_i}\}_{i=1}^n \subset \R^2$ is non-antidistinguishable if and only if there exists an orthonormal basis $\{\ket{e_0}, \ket{e_1}\}$ of $\R^2$ and $t \in [0, 1)$ such that, up to sign $\pm 1$, each $\ket{\psi_i} = \cos\theta_i\ket{e_0} + \sin\theta_i\ket{e_1}$ satisfies $\sin^2\theta_i / t \le \cos^2\theta_i$, i.e., $\tan^2\theta_i \le t < 1$, which is equivalent to all $n$ angles lying strictly inside the open interval $(-\frac{\pi}{4}, \frac{\pi}{4})$ of total length $\frac{\pi}{2}$.
+
+Sorting the $n$ angles $-\frac{\pi}{4} < \theta_1 \le \theta_2 \le \dots \le \theta_n < \frac{\pi}{4}$, the $n - 1$ nonnegative adjacent gaps $g_k := \theta_{k+1} - \theta_k$ sum strictly below $\frac{\pi}{2}$. By the pigeonhole principle, at least one gap satisfies $g_k < \frac{\pi}{2(n-1)}$, whence
+\[
+  |\braket{\psi_k}{\psi_{k+1}}| \;=\; \cos g_k \;>\; \cos\!\left(\frac{\pi}{2(n - 1)}\right).
+\]
+Thus every real qubit ensemble with $\max_{i\neq j}|\braket{\psi_i}{\psi_j}| \le \cos(\frac{\pi}{2(n-1)})$ is antidistinguishable, proving $\copt^{\R}(n, 2) \ge \cos(\frac{\pi}{2(n-1)})$.
+
+Conversely, for any $\varepsilon \in (0, \frac{\pi}{4})$, placing $n$ unit vectors equally spaced at $\theta_k := -(\frac{\pi}{4} - \varepsilon) + \frac{k}{n-1}\cdot 2(\frac{\pi}{4} - \varepsilon)$ ($k = 0, \dots, n-1$) keeps all $\tan^2\theta_k \le \tan^2(\frac{\pi}{4} - \varepsilon) < 1$, so Lemma~\ref{lem:hermitian-dual} with $t \in (\tan^2(\frac{\pi}{4}-\varepsilon), 1)$ certifies non-antidistinguishability, while $\max_{i\neq j}|\braket{\psi_i}{\psi_j}| = \cos\bigl(\frac{\pi/2 - 2\varepsilon}{n-1}\bigr) \to \cos(\frac{\pi}{2(n-1)})$ as $\varepsilon \downarrow 0^+$. This proves \eqref{eq:real-qubit-exact}.
+
+\textbf{(b) Exact complex qubits ($d = 2$, Bloch-hemisphere reduction).} For any qubit unit vector $\ket{\psi_i} = a_i\ket{0} + v_i\ket{1} \in \C^2$ ($a_i \ge 0$), its Bloch vector $b_i = (2 a_i \operatorname{Re} v_i,\; 2 a_i \operatorname{Im} v_i,\; 2 a_i^2 - 1) \in S^2$ satisfies $|\braket{\psi_i}{\psi_j}|^2 = \frac{1 + \braket{b_i}{b_j}}{2} = \cos^2(\angle(b_i, b_j)/2)$. In the eigenbasis of a Hermitian dual witness $Z = \diag(1, -t)$ with $0 \le t < 1$, the elliptic condition $|v_i|^2 / t \le a_i^2$ becomes $1 - a_i^2 \le t a_i^2 \iff a_i^2 \ge \frac{1}{1+t} > \frac{1}{2}$, i.e., $z_i = 2 a_i^2 - 1 \ge \frac{1-t}{1+t} > 0$. Conversely, any finite set of Bloch vectors in an open hemisphere $\{b \in S^2 : \braket{b}{\hat{n}} > 0\}$ satisfies $z_{\min} := \min_i \braket{b_i}{\hat{n}} > 0$ after rotating $\hat{n} \mapsto e_3$, so $a_i^2 = \frac{1 + z_i}{2} \ge \frac{1 + z_{\min}}{2} > \frac{1}{2}$, and Lemma~\ref{lem:hermitian-dual} with $t \in (\frac{1 - z_{\min}}{1 + z_{\min}}, 1)$ certifies non-antidistinguishability. Hence $\copt^{\C}(n, 2) = \cos(\Theta_{\mathrm{hem}}(n)/2)$ identically for all $n \ge 3$.
+
+For $n = 3$, three points on the equator at $120^\circ$ lifted to latitude $z = \varepsilon > 0$ achieve $\Theta_{\mathrm{hem}}(3) = \frac{2\pi}{3}$ (optimal since the global 3-point optimum on all of $S^2$ is $\frac{2\pi}{3}$), giving $\copt^{\C}(3, 2) = \cos(\frac{\pi}{3}) = \frac{1}{2}$.
+
+For $n = 4$ and $n = 5$, let $b_1, b_2, b_3, b_4 \in S^2$ lie in the open hemisphere $\{z > 0\}$ and write $b_i = (p_i, z_i)$ with $p_i \in \R^2$ and $z_i > 0$. By an elementary 4-quadrant sign argument (formalized constructively in Lean Theorem~27 with zero trigonometry), any four vectors $p_1, p_2, p_3, p_4 \in \R^2$ must contain a pair $i \neq j$ with $\braket{p_i}{p_j} \ge 0$; hence $\braket{b_i}{b_j} = \braket{p_i}{p_j} + z_i z_j > 0$, giving $\Theta_{\mathrm{hem}}(4) \le \frac{\pi}{2}$ and $\copt^{\C}(4, 2) \ge \frac{1}{\sqrt{2}}$. Conversely, the north pole $(0, 0, 1)$ together with four equatorial points $(\pm\sqrt{1-\varepsilon^2}, 0, \varepsilon)$ and $(0, \pm\sqrt{1-\varepsilon^2}, \varepsilon)$ has $n = 5$ points in $\{z > 0\}$ with minimum pairwise angle $\frac{\pi}{2} - O(\varepsilon) \to \frac{\pi}{2}$, proving $\copt^{\C}(4, 2) = \copt^{\C}(5, 2) = \frac{1}{\sqrt{2}}$. For $n = 6$, the unique 6-point spherical code on $S^2$ with minimum angle $\frac{\pi}{2}$ is the regular octahedron (whose convex hull contains the origin), so no 6 points in an open hemisphere can achieve $\frac{\pi}{2}$ even in the limit; thus $\Theta_{\mathrm{hem}}(6) < \frac{\pi}{2}$ and $\copt^{\C}(6, 2) > \frac{1}{\sqrt{2}}$.
+
+Finally, for $n \to \infty$, by Fejes T\'oth's exact spherical-cap packing theorem on $S^2$ \cite{FejesToth1943,FejesToth1953}, the maximum packing density of congruent spherical caps in the hemisphere of area $2\pi$ is $\frac{\pi}{2\sqrt{3}}$ (achieved by the regular hexagonal lattice), so the cap radius $\phi_n = \Theta_{\mathrm{hem}}(n)/2$ satisfies $n \cdot \pi \phi_n^2 = 2\pi \cdot \frac{\pi}{2\sqrt{3}}(1 + o(1))$, i.e., $\phi_n^2 = \frac{\pi}{\sqrt{3}\,n}(1 + o(1))$. Expanding $1 - \cos\phi_n = \frac{1}{2}\phi_n^2 + O(\phi_n^4)$ yields \eqref{eq:complex-qubit-ft}.
+\end{proof}
+
+\section{Formal Verification in Lean~4.36.0 and AST-Pure Exact-\texorpdfstring{$\Q$}{Q} Certificates}
+
+As in \cite{Eriksson2026Asymp}, our companion repository separates purely analytic steps from machine-checked algebraic and rational certificates:
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=2em]
+  \item \textbf{Purely Analytic Steps (Sections~2--4):} SDP strong duality (Slater's condition), Lebesgue volume integration in $\C^{d-1}$ and $\R^{d-1}$, Chabauty--Shannon--Wyner and Fejes T\'oth spherical-cap packing bounds, and $\varepsilon \downarrow 0^+$ limits.
+  \item \textbf{Standalone Zero-Import Lean~4.36.0 Kernel:} The standalone file in the companion repository (\texttt{lean/} directory, file {\footnotesize\texttt{ComplexAntidistinguishabilityPhaseTransition.lean}}) compiles cleanly under {\small\texttt{lean -DwarningAsError=true}} (\texttt{EXIT 0}), mechanizing \textbf{30 constructive theorems} (\texttt{0 sorry}, \texttt{0 Classical.choice}). These formally verify the complex lifted squared-overlap expansion and universal upper bound (Theorems~1--4), the doubled rational constant (Theorem~5), the universal strict dominance of complex $\C^{D+1}$ lifts over real $\R^{2D+1}$ lifts for all $D \ge 2$ (Theorem~6), the Hermitian dual witness identity (Theorem~7), corridor narrowing below $12.8\times$ (Theorem~8), all 7 complexified classical lattice cones (Theorems~9--16), the exact complex Lagrange inequality on arbitrary-length lists by induction (Theorems~17--18), the affine-chart dual condition and zero-$M$ polar Lipschitz bound $|a_1 - a_2| \le |r_1 - r_2|$ without square roots (Theorems~19--21), the fixed-$d$ ratio bounds and $\kappa=1$ phase-transition constant (Theorems~22--24), the qubit Bloch-overlap identity, the constructive zero-trigonometry 4-vector obtuse-angle impossibility in $\Z^2$ proving $\copt^{\C}(4,2) \ge 1/\sqrt{2}$, the real-qubit pigeonhole gap theorem, and the $d = 2$ asymptotic constant brackets (Theorems~25--30).
+  \item \textbf{AST-Pure Exact-$\Q$ Verifier (\texttt{C01--C16}) and 77 Adversarial \texttt{pytest} Checks:} The companion verifier ({\footnotesize\texttt{verify\_complex\_phase\_transition.py}}) is audited by its own AST walker (\texttt{C16}: zero float literals, zero \texttt{float()}, zero \texttt{/} or \texttt{**}, zero \texttt{math}/\texttt{numpy} imports, zero \texttt{limit\_denominator}). Using exact Pell--Brahmagupta unit-norm rational parameterizations $a^2 + k\tilde{b}^2 = 1$ and real-embedded $2d\times 2d$ symmetric $\mathrm{LDL}^\top$ factorizations, it independently certifies all 24 qutrit states of $D_4$ and the Hurwitz 24-cell in $\Q[i]^3$ (\texttt{C03--C04}, exact $13/18$), all 240 states of $E_8$ in $\Q[i]^5$ (\texttt{C05}, exact $41/50$, all $28{,}680$ pairs), all 4,096 codewords of complexified Golay $G_{24}$ in $\Q[i]^{13}$ with $26\times 26$ $\mathrm{LDL}^\top$ (\texttt{C06}), exact affine-chart ball lifts in $\Q[i]^d$ (\texttt{C09}), and rational real/complex qubit witnesses (\texttt{C13--C14}).
+\end{enumerate}
+
+\section{Open Problems}
+
+\begin{openproblem}[Closing the Remaining $12.78\times$ Constant Corridor]
+Theorem~\ref{thm:complex-lift} narrows the dimension-free asymptotic constant $C^*$ of $(\ln n)(1 - \copt(n))$ to $[0.206834,\, 2.644121]$ ($12.78\times$). Can complex projective codes in $\C P^{D-1}$ (packing lines rather than vectors on $S^{2D-1}$, exploiting phase freedom $e^{i\phi}$) push the lower bound above $0.206834$, and can Kabatiansky--Levenshtein linear-programming bounds reduce the ellipsoid-convolution ceiling $3\ln(1+\sqrt{2})$?
+\end{openproblem}
+
+\begin{openproblem}[Exact Complex Lattice Overlaps for $K_{12}^{\C}$ and $\Lambda_{12}^{\C}$]
+In Theorem~\ref{thm:complex-lift}(b), exact complex Gram evaluations sharpened $D_4^{\C}$ from $\sqrt{7/9}$ to $\sqrt{13/18}$ and $E_8^{\C}$ from $\sqrt{21/25}$ to $\sqrt{41/50}$. Using the Eisenstein $\Z[\omega]$-lattice structures of the Coxeter--Todd lattice $K_{12} \subset \C^6$ ($756$ minimal vectors) and the complex Leech lattice $\Lambda_{12}^{\C} \subset \C^{12}$ ($196{,}560$ minimal vectors), determine their exact lifted overlap maxima in $\C^7$ and $\C^{13}$.
+\end{openproblem}
+
+\begin{openproblem}[Exact Fixed-$d$ Packing Constants for $d \ge 3$]
+Theorem~\ref{thm:qubits} settles the exact asymptotic constants $\frac{\pi^2}{8}$ (real) and $\frac{\pi}{2\sqrt{3}}$ (complex) at $d = 2$. For fixed $d \ge 3$, Theorem~\ref{thm:phase-transition}(b) pins $\lim n^{1/(d-1)}(1 - \copt^{\C}(n, d))$ within a factor $\le 2 C_d d^2/(d-1)^2 \to 4$. Does this limit coincide with the optimal sphere-packing density $\Delta_{2(d-1)}$ of $\R^{2(d-1)}$ inside the uniform dual ball of radius $(d-1)^{-1/2}$?
+\end{openproblem}
+
+\begin{thebibliography}{12}
+\bibitem{Gilbert1952}
+E.~N.~Gilbert,
+\emph{A comparison of signalling alphabets},
+Bell System Technical Journal \textbf{31}, 504--522 (1952).
+
+\bibitem{Chabauty1953}
+C.~Chabauty,
+\emph{R\'esultats sur l'empilement de calottes \'egales sur une p\'erisph\`ere de $\R^n$ et correction \`a un travail ant\'erieur},
+Comptes Rendus de l'Acad\'emie des Sciences \textbf{236}, 1462--1464 (1953).
+
+\bibitem{FejesToth1943}
+L.~Fejes T\'oth,
+\emph{\"Uber die Absch\"atzung des k\"urzesten Abstandes zweier Punkte eines auf einer Kugelfl\"ache liegenden Punktsystems},
+Jahresbericht der Deutschen Mathematiker-Vereinigung \textbf{53}, 66--68 (1943).
+
+\bibitem{FejesToth1953}
+L.~Fejes T\'oth,
+\emph{Lagerungen in der Ebene, auf der Kugel und im Raum},
+Springer-Verlag, Berlin (1953).
+
+\bibitem{Varshamov1957}
+R.~R.~Varshamov,
+\emph{Estimate of the number of signals in error correcting codes},
+Doklady Akademii Nauk SSSR \textbf{117}, 739--741 (1957).
+
+\bibitem{Shannon1959}
+C.~E.~Shannon,
+\emph{Probability of error for optimal codes in a Gaussian channel},
+Bell System Technical Journal \textbf{38}, 611--656 (1959).
+
+\bibitem{Wyner1965}
+A.~D.~Wyner,
+\emph{Capabilities of bounded discrepancy decoding},
+Bell System Technical Journal \textbf{44}, 1061--1122 (1965).
+
+\bibitem{ConwaySloane1999}
+J.~H.~Conway and N.~J.~A.~Sloane,
+\emph{Sphere Packings, Lattices and Groups}, 3rd ed.,
+Springer-Verlag, New York (1999).
+
+\bibitem{CFS02}
+C.~M.~Caves, C.~A.~Fuchs, and R.~Schack,
+\emph{Conditions for compatibility of quantum-state assignments},
+Physical Review A \textbf{66}, 062111 (2002).
+
+\bibitem{PBR12}
+M.~F.~Pusey, J.~Barrett, and T.~Rudolph,
+\emph{On the reality of the quantum state},
+Nature Physics \textbf{8}, 475--478 (2012).
+
+\bibitem{Heinosaari2018}
+T.~Heinosaari and O.~Kerppo,
+\emph{Antidistinguishability of pure quantum states},
+Journal of Physics A: Mathematical and Theoretical \textbf{51}, 365303 (2018).
+
+\bibitem{Johnston2025}
+N.~Johnston, V.~Russo, and J.~Sikora,
+\emph{Tight bounds for antidistinguishability and circulant sets of pure quantum states},
+Quantum \textbf{9}, 1622 (2025).
+
+\bibitem{Eriksson2026JRS}
+L.~Eriksson,
+\emph{Complete classification of the Johnston--Russo--Sikora antidistinguishability bound ($n \ge 6$), shattering of the $1/\sqrt{2}$ asymptotic barrier, and exact circulant upper bounds},
+AIRR Science Preprint \texttt{ARR-2026-114NRFWAHG9A49HZ} (2026).
+
+\bibitem{Eriksson2026Asymp}
+L.~Eriksson,
+\emph{Exact two-sided $\Theta(1/\ln n)$ asymptotic law and unconditional convergence $\lim \copt(n) = 1$ for quantum state antidistinguishability},
+AIRR Science Preprint \texttt{ARR-2026-417E7GZQZC82YSPM} (2026).
+\end{thebibliography}
+
+\end{document}
+
