@@ -337,7 +337,8 @@ def verify_c06_G24_golay_complex_C13_exact():
     G_rows.append(row11)
 
     wt_dist = {}
-    samples = []
+    samples_by_wt = {0: [], 8: [], 12: [], 16: [], 24: []}
+    quotas = {0: 1, 8: 7, 12: 8, 16: 7, 24: 1}
     for mask in range(4096):
         cw = 0
         for b in range(12):
@@ -345,10 +346,13 @@ def verify_c06_G24_golay_complex_C13_exact():
                 cw ^= G_rows[b]
         w = bin(cw).count("1")
         wt_dist[w] = wt_dist.get(w, 0) + 1
-        if len(samples) < 24 and w in (0, 8, 12, 16, 24):
-            samples.append(cw)
+        if w in samples_by_wt and len(samples_by_wt[w]) < quotas[w]:
+            samples_by_wt[w].append(cw)
     if wt_dist != {0: 1, 8: 759, 12: 2576, 16: 759, 24: 1}:
         return False, {"error": "Golay enumerator mismatch"}
+    samples = [cw for w in (0, 8, 12, 16, 24) for cw in samples_by_wt[w]]
+    if len(samples) != 24:
+        return False, {"error": "Golay stratified sample count != 24"}
 
     a = Fraction(1201, 1249)
     btilde = Fraction(70, 1249)

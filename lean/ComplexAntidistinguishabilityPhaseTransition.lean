@@ -265,6 +265,7 @@ theorem thm15_Leech_Lambda24_complex_C13_bound :
 theorem thm16_complex_cones_beat_real_cones_all_7 :
     (13 : Int) * 100 < 18 * 81 ∧
     41 * 324 < 50 * 289 ∧
+    43 * 676 < 49 * 625 ∧
     23 * 4624 < 27 * 4225 ∧
     73 * 1156 < 81 * 1089 ∧
     153 * 5625 < 169 * 5329 ∧
@@ -594,8 +595,9 @@ theorem thm21_overlap_from_v_distance {da2 dv2 : Int} (h : da2 ≤ dv2) :
     da2 + dv2 ≤ 2 * dv2 := by
   omega
 
-/-- Theorem 22: Uniform asymptotic upper/lower constant ratio bound 4*d^2/(d-1)^2 <= 16 (d >= 2),
-    <= 9 (d >= 3), < 7 (d >= 5), converging to 4 as d -> infinity. -/
+/-- Theorem 22: Limiting upper/lower constant ratio bound 4*d^2/(d-1)^2 (as C_d -> 2)
+    satisfies <= 16 (d >= 2), <= 9 (d >= 3), < 7 (d >= 5), converging to 4 as d -> infinity
+    (and doubling yields the universal finite-d m=2 ceiling 8*d^2/(d-1)^2 <= 32). -/
 theorem thm22_fixed_d_ratio_bound_all_d {d : Int} (hd : 2 ≤ d) :
     4 * d * d ≤ 16 * (d - 1) * (d - 1) ∧
     (3 ≤ d → 4 * d * d ≤ 9 * (d - 1) * (d - 1)) ∧
